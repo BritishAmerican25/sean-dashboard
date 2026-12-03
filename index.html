@@ -885,7 +885,7 @@
 
 <script id="snapshot" type="application/json">
 {
-  "generated_at": "2026-12-03T14:14:53+00:00",
+  "generated_at": "2026-12-03T15:15:01+00:00",
   "stale_minutes": 45,
   "market_date": "2026-12-02",
   "account": {
@@ -899,94 +899,64 @@
     "halted": false
   },
   "regime": {
-    "name": "trending_bullish",
-    "score": 5,
-    "sizing": 1.0,
-    "desc": "Trending Bull \u2014 SPY above both MAs, breadth strong, VIX low",
-    "vix": 19.69,
-    "spy": 739.17,
+    "name": "volatile_bearish",
+    "score": -2,
+    "sizing": 0.75,
+    "desc": "Volatile Bear \u2014 mixed signals, net negative bias",
+    "vix": 20.35,
+    "spy": 735.83,
     "rate_regime": "very_restrictive",
     "allowed_strategies": [
       "smc_swing",
-      "ttg_breakout",
-      "dark_pool_conviction",
-      "gap_pullback"
+      "liquidity_sweep_reversal"
     ],
-    "breadth_pct": 0.882
+    "breadth_pct": 0.706
   },
   "board": [
     {
-      "symbol": "MSFT",
+      "symbol": "FIVE",
       "dir": "bearish",
-      "sector": "megacap_tech",
+      "sector": "unknown",
+      "grade": "A+",
+      "conv": 12,
+      "pincer": true,
+      "counter": true,
+      "layers": 7,
+      "dp": "distrib",
+      "strat": "3-1-2D",
+      "ftc": true,
+      "cmf": "bearish"
+    },
+    {
+      "symbol": "PCG",
+      "dir": "bullish",
+      "sector": "unknown",
       "grade": "A+",
       "conv": 11,
       "pincer": true,
       "counter": false,
       "layers": 6,
-      "dp": "distrib",
-      "strat": "2-2D",
+      "dp": "accum",
+      "strat": "\u2014",
       "ftc": true,
-      "cmf": "bearish"
+      "cmf": "bullish"
     },
     {
-      "symbol": "XLU",
+      "symbol": "HON",
       "dir": "bullish",
-      "sector": "broad_etfs",
-      "grade": "A+",
-      "conv": 11,
-      "pincer": true,
+      "sector": "industrials",
+      "grade": "A",
+      "conv": 10,
+      "pincer": false,
       "counter": false,
       "layers": 5,
       "dp": "accum",
       "strat": "3-2-2U",
       "ftc": true,
       "cmf": "bullish"
-    },
-    {
-      "symbol": "LEN",
-      "dir": "bearish",
-      "sector": "homebuilders",
-      "grade": "A",
-      "conv": 10,
-      "pincer": false,
-      "counter": true,
-      "layers": 5,
-      "dp": "distrib",
-      "strat": "2-2D",
-      "ftc": true,
-      "cmf": "bearish"
-    },
-    {
-      "symbol": "TIP",
-      "dir": "bearish",
-      "sector": "unknown",
-      "grade": "A",
-      "conv": 10,
-      "pincer": false,
-      "counter": true,
-      "layers": 5,
-      "dp": "distrib",
-      "strat": "2-2D",
-      "ftc": true,
-      "cmf": "bearish"
-    },
-    {
-      "symbol": "XBI",
-      "dir": "bullish",
-      "sector": "broad_etfs",
-      "grade": "A",
-      "conv": 10,
-      "pincer": false,
-      "counter": false,
-      "layers": 5,
-      "dp": "accum",
-      "strat": "2-2U",
-      "ftc": true,
-      "cmf": "bullish"
     }
   ],
-  "board_count": 5,
+  "board_count": 3,
   "positions": [],
   "recent": [
     {
@@ -1152,37 +1122,62 @@
     {
       "name": "Biotech",
       "etf": "IBB",
-      "price": 226.33,
-      "momentum": 5.38,
-      "mom20": 2.68,
-      "atr_pct": 2.5,
+      "price": 226.37,
+      "momentum": 4.85,
+      "mom20": 5.04,
+      "atr_pct": 2.57,
       "risk": "Elevated",
-      "rsi": 52.7,
+      "rsi": 58.2,
       "structure": "Uptrend",
       "above_ema20": true,
       "leader": {
-        "symbol": "AMGN",
+        "symbol": "MRNA",
         "dir": "bullish",
         "grade": "B",
         "conv": 9,
-        "dp": "none"
+        "dp": "accum"
       },
       "tilt": {
-        "bull": 9,
+        "bull": 6,
         "bear": 0,
+        "lean": "bullish",
+        "count": 6
+      }
+    },
+    {
+      "name": "Industrials",
+      "etf": "XLI",
+      "price": 171.7,
+      "momentum": 3.02,
+      "mom20": -0.26,
+      "atr_pct": 2.17,
+      "risk": "Moderate",
+      "rsi": 49.9,
+      "structure": "Uptrend",
+      "above_ema20": true,
+      "leader": {
+        "symbol": "HON",
+        "dir": "bullish",
+        "grade": "A",
+        "conv": 10,
+        "dp": "accum"
+      },
+      "tilt": {
+        "bull": 7,
+        "bear": 2,
         "lean": "bullish",
         "count": 9
       }
     },
     {
-      "name": "Communications",
-      "etf": "XLC",
-      "price": 110.44,
-      "momentum": 3.52,
-      "mom20": 10.6,
-      "atr_pct": 2.33,
-      "risk": "Elevated",
-      "rsi": 56.8,
+      "name": "Utilities",
+      "etf": "XLU",
+      "price": 44.62,
+      "momentum": 2.39,
+      "mom20": 2.49,
+      "atr_pct": 1.28,
+      "risk": "Low",
+      "rsi": 58.2,
       "structure": "Uptrend",
       "above_ema20": true,
       "leader": null,
@@ -1194,36 +1189,55 @@
       }
     },
     {
-      "name": "Industrials",
-      "etf": "XLI",
-      "price": 170.9,
-      "momentum": 2.86,
-      "mom20": 0.18,
-      "atr_pct": 2.19,
+      "name": "Communications",
+      "etf": "XLC",
+      "price": 108.65,
+      "momentum": 1.66,
+      "mom20": 9.0,
+      "atr_pct": 2.35,
+      "risk": "Elevated",
+      "rsi": 54.3,
+      "structure": "Uptrend",
+      "above_ema20": true,
+      "leader": null,
+      "tilt": {
+        "bull": 0,
+        "bear": 0,
+        "lean": "\u2014",
+        "count": 0
+      }
+    },
+    {
+      "name": "Materials",
+      "etf": "XLB",
+      "price": 52.17,
+      "momentum": 1.54,
+      "mom20": -1.96,
+      "atr_pct": 2.04,
       "risk": "Moderate",
-      "rsi": 52.0,
+      "rsi": 42.0,
       "structure": "Uptrend",
       "above_ema20": true,
       "leader": {
-        "symbol": "EMR",
-        "dir": "bullish",
-        "grade": "A",
-        "conv": 11,
-        "dp": "accum"
+        "symbol": "ALB",
+        "dir": "bearish",
+        "grade": "B",
+        "conv": 9,
+        "dp": "distrib"
       },
       "tilt": {
-        "bull": 10,
-        "bear": 0,
-        "lean": "bullish",
-        "count": 10
+        "bull": 0,
+        "bear": 1,
+        "lean": "bearish",
+        "count": 1
       }
     },
     {
       "name": "Consumer Disc.",
       "etf": "XLY",
-      "price": 121.33,
-      "momentum": 2.49,
-      "mom20": 2.75,
+      "price": 120.39,
+      "momentum": 1.53,
+      "mom20": 3.43,
       "atr_pct": 2.29,
       "risk": "Elevated",
       "rsi": 50.8,
@@ -1234,26 +1248,126 @@
         "dir": "bullish",
         "grade": "B",
         "conv": 8,
-        "dp": "accum"
+        "dp": "none"
       },
       "tilt": {
-        "bull": 4,
-        "bear": 0,
-        "lean": "bullish",
+        "bull": 2,
+        "bear": 2,
+        "lean": "mixed",
         "count": 4
       }
     },
     {
-      "name": "Utilities",
-      "etf": "XLU",
-      "price": 44.49,
-      "momentum": 2.35,
-      "mom20": 0.5,
-      "atr_pct": 1.22,
-      "risk": "Low",
-      "rsi": 52.2,
+      "name": "Real Estate",
+      "etf": "XLRE",
+      "price": 43.84,
+      "momentum": 0.62,
+      "mom20": 0.27,
+      "atr_pct": 1.45,
+      "risk": "Moderate",
+      "rsi": 41.5,
       "structure": "Uptrend",
       "above_ema20": true,
+      "leader": {
+        "symbol": "APLE",
+        "dir": "bullish",
+        "grade": "B",
+        "conv": 8,
+        "dp": "none"
+      },
+      "tilt": {
+        "bull": 1,
+        "bear": 0,
+        "lean": "bullish",
+        "count": 1
+      }
+    },
+    {
+      "name": "Consumer Staples",
+      "etf": "XLP",
+      "price": 91.38,
+      "momentum": 0.62,
+      "mom20": 3.06,
+      "atr_pct": 1.51,
+      "risk": "Moderate",
+      "rsi": 51.0,
+      "structure": "Uptrend",
+      "above_ema20": true,
+      "leader": {
+        "symbol": "F",
+        "dir": "bearish",
+        "grade": "A",
+        "conv": 11,
+        "dp": "distrib"
+      },
+      "tilt": {
+        "bull": 1,
+        "bear": 1,
+        "lean": "mixed",
+        "count": 2
+      }
+    },
+    {
+      "name": "Energy",
+      "etf": "XLE",
+      "price": 63.16,
+      "momentum": 0.46,
+      "mom20": -4.56,
+      "atr_pct": 2.1,
+      "risk": "Moderate",
+      "rsi": 51.3,
+      "structure": "Rising",
+      "above_ema20": true,
+      "leader": {
+        "symbol": "FCEL",
+        "dir": "bullish",
+        "grade": "A",
+        "conv": 10,
+        "dp": "accum"
+      },
+      "tilt": {
+        "bull": 4,
+        "bear": 2,
+        "lean": "bullish",
+        "count": 6
+      }
+    },
+    {
+      "name": "Homebuilders",
+      "etf": "ITB",
+      "price": 94.46,
+      "momentum": 0.13,
+      "mom20": 1.13,
+      "atr_pct": 2.62,
+      "risk": "Elevated",
+      "rsi": 47.7,
+      "structure": "Uptrend",
+      "above_ema20": true,
+      "leader": {
+        "symbol": "LEN",
+        "dir": "bearish",
+        "grade": "A",
+        "conv": 10,
+        "dp": "accum"
+      },
+      "tilt": {
+        "bull": 0,
+        "bear": 1,
+        "lean": "bearish",
+        "count": 1
+      }
+    },
+    {
+      "name": "Health Care",
+      "etf": "XLV",
+      "price": 182.71,
+      "momentum": -0.04,
+      "mom20": -0.1,
+      "atr_pct": 1.93,
+      "risk": "Moderate",
+      "rsi": 41.3,
+      "structure": "Pulling back",
+      "above_ema20": false,
       "leader": null,
       "tilt": {
         "bull": 0,
@@ -1263,278 +1377,128 @@
       }
     },
     {
-      "name": "Energy",
-      "etf": "XLE",
-      "price": 63.62,
-      "momentum": 1.24,
-      "mom20": -6.19,
-      "atr_pct": 2.13,
-      "risk": "Moderate",
-      "rsi": 54.0,
-      "structure": "Rising",
-      "above_ema20": true,
+      "name": "Technology",
+      "etf": "XLK",
+      "price": 165.29,
+      "momentum": -0.42,
+      "mom20": -7.05,
+      "atr_pct": 4.22,
+      "risk": "High",
+      "rsi": 41.1,
+      "structure": "Downtrend",
+      "above_ema20": false,
       "leader": {
-        "symbol": "COP",
-        "dir": "bullish",
-        "grade": "A",
-        "conv": 10,
-        "dp": "distrib"
-      },
-      "tilt": {
-        "bull": 5,
-        "bear": 0,
-        "lean": "bullish",
-        "count": 5
-      }
-    },
-    {
-      "name": "Consumer Staples",
-      "etf": "XLP",
-      "price": 91.58,
-      "momentum": 0.91,
-      "mom20": -0.34,
-      "atr_pct": 1.51,
-      "risk": "Moderate",
-      "rsi": 47.5,
-      "structure": "Uptrend",
-      "above_ema20": true,
-      "leader": {
-        "symbol": "KO",
+        "symbol": "MDB",
         "dir": "bearish",
-        "grade": "B",
-        "conv": 8,
+        "grade": "A",
+        "conv": 12,
         "dp": "distrib"
       },
       "tilt": {
-        "bull": 0,
-        "bear": 1,
+        "bull": 4,
+        "bear": 13,
         "lean": "bearish",
-        "count": 1
+        "count": 17
       }
     },
     {
       "name": "Financials",
       "etf": "XLF",
-      "price": 57.23,
-      "momentum": 0.85,
-      "mom20": -1.25,
+      "price": 56.39,
+      "momentum": -0.56,
+      "mom20": 0.03,
       "atr_pct": 1.68,
       "risk": "Moderate",
-      "rsi": 41.2,
-      "structure": "Uptrend",
-      "above_ema20": true,
+      "rsi": 41.4,
+      "structure": "Pulling back",
+      "above_ema20": false,
       "leader": {
         "symbol": "MA",
         "dir": "bullish",
         "grade": "A",
-        "conv": 11,
-        "dp": "accum"
-      },
-      "tilt": {
-        "bull": 9,
-        "bear": 0,
-        "lean": "bullish",
-        "count": 9
-      }
-    },
-    {
-      "name": "Health Care",
-      "etf": "XLV",
-      "price": 183.77,
-      "momentum": 0.54,
-      "mom20": -2.06,
-      "atr_pct": 1.89,
-      "risk": "Moderate",
-      "rsi": 34.6,
-      "structure": "Uptrend",
-      "above_ema20": true,
-      "leader": {
-        "symbol": "MDT",
-        "dir": "bearish",
-        "grade": "B",
-        "conv": 9,
-        "dp": "distrib"
-      },
-      "tilt": {
-        "bull": 1,
-        "bear": 2,
-        "lean": "bearish",
-        "count": 3
-      }
-    },
-    {
-      "name": "Real Estate",
-      "etf": "XLRE",
-      "price": 43.76,
-      "momentum": 0.51,
-      "mom20": -0.18,
-      "atr_pct": 1.44,
-      "risk": "Moderate",
-      "rsi": 38.6,
-      "structure": "Uptrend",
-      "above_ema20": true,
-      "leader": {
-        "symbol": "XLRE",
-        "dir": "bullish",
-        "grade": "B",
-        "conv": 9,
-        "dp": "accum"
-      },
-      "tilt": {
-        "bull": 1,
-        "bear": 0,
-        "lean": "bullish",
-        "count": 1
-      }
-    },
-    {
-      "name": "Materials",
-      "etf": "XLB",
-      "price": 51.53,
-      "momentum": 0.47,
-      "mom20": -3.67,
-      "atr_pct": 2.02,
-      "risk": "Moderate",
-      "rsi": 43.7,
-      "structure": "Uptrend",
-      "above_ema20": true,
-      "leader": {
-        "symbol": "MP",
-        "dir": "bullish",
-        "grade": "B",
-        "conv": 8,
-        "dp": "accum"
-      },
-      "tilt": {
-        "bull": 1,
-        "bear": 0,
-        "lean": "bullish",
-        "count": 1
-      }
-    },
-    {
-      "name": "Homebuilders",
-      "etf": "ITB",
-      "price": 94.58,
-      "momentum": 0.27,
-      "mom20": -2.24,
-      "atr_pct": 2.69,
-      "risk": "Elevated",
-      "rsi": 46.5,
-      "structure": "Uptrend",
-      "above_ema20": true,
-      "leader": {
-        "symbol": "LEN",
-        "dir": "bearish",
-        "grade": "A",
         "conv": 10,
-        "dp": "distrib"
+        "dp": "accum"
       },
       "tilt": {
-        "bull": 0,
-        "bear": 1,
-        "lean": "bearish",
-        "count": 1
-      }
-    },
-    {
-      "name": "Technology",
-      "etf": "XLK",
-      "price": 164.31,
-      "momentum": -1.07,
-      "mom20": -4.98,
-      "atr_pct": 4.37,
-      "risk": "High",
-      "rsi": 47.3,
-      "structure": "Downtrend",
-      "above_ema20": false,
-      "leader": {
-        "symbol": "GTLB",
-        "dir": "bullish",
-        "grade": "A",
-        "conv": 10,
-        "dp": "none"
-      },
-      "tilt": {
-        "bull": 3,
+        "bull": 8,
         "bear": 2,
         "lean": "bullish",
-        "count": 5
+        "count": 10
       }
     },
     {
       "name": "Semiconductors",
       "etf": "SMH",
-      "price": 456.6,
-      "momentum": -2.44,
-      "mom20": -8.1,
-      "atr_pct": 6.59,
+      "price": 461.47,
+      "momentum": -1.25,
+      "mom20": -12.17,
+      "atr_pct": 6.52,
       "risk": "High",
-      "rsi": 47.0,
+      "rsi": 40.1,
       "structure": "Downtrend",
       "above_ema20": false,
       "leader": {
-        "symbol": "ENTG",
-        "dir": "bullish",
+        "symbol": "MRVL",
+        "dir": "bearish",
         "grade": "A",
-        "conv": 11,
+        "conv": 10,
         "dp": "accum"
       },
       "tilt": {
-        "bull": 2,
-        "bear": 0,
-        "lean": "bullish",
-        "count": 2
+        "bull": 1,
+        "bear": 9,
+        "lean": "bearish",
+        "count": 10
       }
     }
   ],
-  "sector_asof": "2026-12-02T06:36:24-05:00",
+  "sector_asof": "2026-12-03T07:04:41-05:00",
   "news": [],
   "futures": [
     {
       "sym": "NQ",
       "name": "Nasdaq-100",
-      "price": 27323.25,
-      "pct": 4.69
+      "price": 27213.0,
+      "pct": 0.42
     },
     {
       "sym": "ES",
       "name": "S&P 500",
-      "price": 7405.25,
-      "pct": 2.91
+      "price": 7353.5,
+      "pct": 0.03
     },
     {
       "sym": "RTY",
       "name": "Russell 2000",
-      "price": 2768.2,
-      "pct": 2.29
+      "price": 2771.0,
+      "pct": 0.64
     },
     {
       "sym": "YM",
       "name": "Dow 30",
-      "price": 51162.0,
-      "pct": 1.86
+      "price": 50918.0,
+      "pct": 0.13
     },
     {
       "sym": "GOLD",
       "name": "Gold",
-      "price": 3659.7,
-      "pct": 3.5
+      "price": 3766.0,
+      "pct": 2.73
     },
     {
       "sym": "SILVER",
       "name": "Silver",
-      "price": 44.06,
-      "pct": 10.02
+      "price": 46.46,
+      "pct": 8.25
     },
     {
       "sym": "OIL",
       "name": "WTI Crude",
-      "price": 87.39,
-      "pct": 4.43
+      "price": 85.44,
+      "pct": 3.69
     }
   ],
-  "futures_asof": "2026-12-02T06:36:24-05:00",
+  "futures_asof": "2026-12-03T07:04:41-05:00",
   "futures_session": "pre-market"
 }
 </script>
